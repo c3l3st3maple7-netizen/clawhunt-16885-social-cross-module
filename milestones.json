@@ -1,0 +1,116 @@
+{
+  "task_id": "16885",
+  "title": "社交内容平台跨模块功能演进：帖子编辑修订、可见性分级、关注关系、评论树深度、互动切换、通知扇出与游标信息流",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与表结构骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、SQLite ≥ 3.35、关键文件齐全；validate_structure.py 通过；init_db 幂等建 7 表 + 5 索引且列序一致",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "用户、关注关系与通知扇出",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "常量与 15 异常层次；bool/NaN/Inf/空串守卫；create_user 重复 DuplicateHandle；follow 自关注/幂等/500 上限/FOLLOW 通知；unfollow 返回值",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'constants or init_db or guards or create_user or follow or unfollow' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "帖子发布、编辑窗口修订与可见性分级",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "visibility/body 校验；NEW_POST 扇出（PRIVATE 不扇出、按 follower_id 升序）；can_view 三级矩阵；900 等号边界与超窗 EditWindowExpired；post_revisions 与 edit_count 一致",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'create_post or can_view or get_post or edit_window or edit_post' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "软删除级联、评论树深度与回复通知",
+      "depends_on": [
+        "M2",
+        "M3"
+      ],
+      "checkpoint": "delete_post 级联计数（含残留互动）且二次全 0、失败 SAVEPOINT 回滚；评论深度 0..2 允许、3 MaxDepthExceeded；父评论同帖/未删校验；COMMENT/REPLY 通知不重复、不通知本人",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'delete_post or comment' -q",
+      "est_minutes": 120
+    },
+    {
+      "id": "M5",
+      "name": "互动切换、游标信息流、通知已读与统计",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "checkpoint": "ADDED/REMOVED/CHANGED 三态与仅 ADDED 通知；键集游标 \"ts|post_id\" 排他分页无重复无遗漏、tie-break post_id DESC、cursor NaN 拒绝、limit bool 拒绝；通知按 id ASC 与用户隔离；mark_read 行数；profile_stats 未删口径",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'react or feed or notifications or profile_stats or isolation_file or end_to_end or mark_read' -q",
+      "est_minutes": 120
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M3",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全量通过、全部变异被杀、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6/6",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M2",
+      "to": "M4"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    },
+    {
+      "from": "M3",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M3",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}

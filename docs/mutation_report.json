@@ -1,0 +1,836 @@
+{
+  "task_id": "16885",
+  "python": "3.12.16",
+  "mutants": 72,
+  "killed": 72,
+  "invalid": [],
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "edit_window_inclusive",
+      "description": "now - created_at == 900 is rejected as expired",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_window_boundaries",
+        "test_edit_post_two_edits_revisions_rows",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "edit_expired_not_raised",
+      "description": "EditWindowExpired is never raised",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_window_boundaries",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "edit_window_constant_short",
+      "description": "EDIT_WINDOW_SEC lowered from 900 to 899 seconds",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_edit_window_boundaries",
+        "test_edit_post_two_edits_revisions_rows",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "edit_revision_not_incremented",
+      "description": "edit_post does not increment edit_count",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_window_boundaries",
+        "test_edit_post_two_edits_revisions_rows",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "edit_revision_stores_old_body",
+      "description": "post_revisions stores the pre-edit body instead of new_body",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_post_two_edits_revisions_rows"
+      ]
+    },
+    {
+      "label": "edit_updated_at_not_updated",
+      "description": "edit_post leaves updated_at unchanged",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_post_two_edits_revisions_rows"
+      ]
+    },
+    {
+      "label": "edit_forbidden_removed",
+      "description": "edit_post no longer enforces author-only editing",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_window_boundaries",
+        "test_edit_post_forbidden_deleted_unknown",
+        "test_edit_post_invalid_body"
+      ]
+    },
+    {
+      "label": "edit_deleted_check_removed",
+      "description": "edit_post allows editing a soft-deleted post",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_edit_post_forbidden_deleted_unknown"
+      ]
+    },
+    {
+      "label": "body_max_off_by_one",
+      "description": "MAX_BODY_LEN raised from 2000 to 2001",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_create_post_validation",
+        "test_edit_post_invalid_body"
+      ]
+    },
+    {
+      "label": "private_visible_to_all",
+      "description": "PRIVATE posts are visible to every registered user",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_can_view_matrix",
+        "test_get_post_errors",
+        "test_comment_duplicate_and_visibility",
+        "test_react_validation",
+        "test_feed_cursor_pagination_and_tiebreak",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "followers_visible_to_all",
+      "description": "FOLLOWERS posts are visible without a follow edge",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_can_view_matrix",
+        "test_react_validation"
+      ]
+    },
+    {
+      "label": "public_hidden",
+      "description": "PUBLIC posts are hidden from non-authors",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_can_view_matrix",
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_delete_post_rollback",
+        "test_comment_validation_and_depth",
+        "test_comment_parent_rules",
+        "test_comment_notifications_and_self",
+        "test_comment_duplicate_and_visibility",
+        "test_comment_rollback_on_notify_failure",
+        "test_react_toggle_and_switch",
+        "test_react_on_comment_notification",
+        "test_react_change_updates_created_at",
+        "test_feed_cursor_pagination_and_tiebreak"
+      ]
+    },
+    {
+      "label": "deleted_post_viewable",
+      "description": "can_view returns True for a soft-deleted post dict",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_can_view_matrix",
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_comment_duplicate_and_visibility",
+        "test_react_validation"
+      ]
+    },
+    {
+      "label": "follow_self_allowed",
+      "description": "follow allows self-follow",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_follow_error_order"
+      ]
+    },
+    {
+      "label": "follow_limit_inclusive",
+      "description": "follow allows MAX_FOLLOWING + 1 followings",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_follow_limit_boundary"
+      ]
+    },
+    {
+      "label": "follow_limit_not_raised",
+      "description": "FollowLimitReached is never raised",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_follow_limit_boundary"
+      ]
+    },
+    {
+      "label": "follow_limit_constant",
+      "description": "MAX_FOLLOWING lowered from 500 to 499",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy"
+      ]
+    },
+    {
+      "label": "follow_duplicate_returns_true",
+      "description": "duplicate follow returns True instead of False",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_follow_success_notify_and_unfollow",
+        "test_follow_limit_boundary"
+      ]
+    },
+    {
+      "label": "follow_notify_target_wrong",
+      "description": "FOLLOW notification target_id is the followee instead of the follower",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_follow_success_notify_and_unfollow"
+      ]
+    },
+    {
+      "label": "unfollow_always_false",
+      "description": "unfollow always returns False",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_follow_success_notify_and_unfollow",
+        "test_follow_limit_boundary"
+      ]
+    },
+    {
+      "label": "fanout_private_leak",
+      "description": "PRIVATE posts fan out NEW_POST notifications to followers",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_new_post_fanout",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "fanout_removed",
+      "description": "create_post never notifies followers",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_new_post_fanout",
+        "test_comment_rollback_on_notify_failure",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "fanout_order_desc",
+      "description": "NEW_POST fan-out is ordered by follower_id DESC",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_new_post_fanout"
+      ]
+    },
+    {
+      "label": "duplicate_post_allowed",
+      "description": "DuplicatePost is never raised",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_validation"
+      ]
+    },
+    {
+      "label": "create_post_visibility_unchecked",
+      "description": "create_post accepts any visibility string",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_validation"
+      ]
+    },
+    {
+      "label": "create_post_body_off_by_one",
+      "description": "create_post accepts a 2001-char body",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_validation"
+      ]
+    },
+    {
+      "label": "duplicate_user_allowed",
+      "description": "duplicate user_id no longer raises DuplicateHandle",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_user_and_duplicates",
+        "test_create_user_validation_order"
+      ]
+    },
+    {
+      "label": "duplicate_handle_allowed",
+      "description": "duplicate handle no longer raises DuplicateHandle",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_user_and_duplicates",
+        "test_create_user_validation_order"
+      ]
+    },
+    {
+      "label": "identifier_blank_guard_removed",
+      "description": "empty / whitespace-only identifiers are accepted",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards",
+        "test_create_user_validation_order",
+        "test_unfollow_validation",
+        "test_get_post_errors",
+        "test_feed_validation",
+        "test_mark_read_validation",
+        "test_profile_stats"
+      ]
+    },
+    {
+      "label": "comment_depth_inclusive",
+      "description": "depth == MAX_COMMENT_DEPTH is rejected (MAX_COMMENT_DEPTH - 1 rejected)",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_comment_validation_and_depth",
+        "test_comment_notifications_and_self",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "comment_depth_not_raised",
+      "description": "MaxDepthExceeded is never raised",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_validation_and_depth",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "comment_depth_constant",
+      "description": "MAX_COMMENT_DEPTH raised from 2 to 3",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_comment_validation_and_depth",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "comment_parent_rules_loose",
+      "description": "parent comment may belong to another post or be soft-deleted",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_parent_rules"
+      ]
+    },
+    {
+      "label": "comment_parent_deleted_allowed",
+      "description": "a soft-deleted parent comment is accepted",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_parent_rules"
+      ]
+    },
+    {
+      "label": "comment_root_depth_wrong",
+      "description": "root comments are stored with depth 1",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_comment_validation_and_depth",
+        "test_comment_notifications_and_self",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "comment_body_max_off",
+      "description": "MAX_COMMENT_LEN raised from 500 to 501",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_comment_validation_and_depth"
+      ]
+    },
+    {
+      "label": "duplicate_comment_allowed",
+      "description": "DuplicateComment is never raised",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_duplicate_and_visibility"
+      ]
+    },
+    {
+      "label": "comment_notify_author_skipped",
+      "description": "post author is not notified of new comments",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_notifications_and_self",
+        "test_comment_duplicate_and_visibility",
+        "test_comment_rollback_on_notify_failure",
+        "test_react_on_comment_notification",
+        "test_notifications_isolation_and_mark_read",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "comment_notify_reply_skipped",
+      "description": "parent comment author is not notified of replies",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_notifications_and_self",
+        "test_notifications_isolation_and_mark_read",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "comment_reply_duplicate_when_same_author",
+      "description": "REPLY is also sent when the parent comment author is the post author",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_notifications_and_self"
+      ]
+    },
+    {
+      "label": "self_notify_allowed",
+      "description": "notifications are sent to the actor themselves",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_comment_notifications_and_self",
+        "test_react_toggle_and_switch",
+        "test_react_on_comment_notification",
+        "test_notifications_isolation_and_mark_read",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "react_kind_unchecked",
+      "description": "react accepts an unknown reaction kind",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_react_validation"
+      ]
+    },
+    {
+      "label": "react_type_valueerror_removed",
+      "description": "react no longer rejects an invalid target_type with ValueError",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_react_validation"
+      ]
+    },
+    {
+      "label": "react_remove_returns_changed",
+      "description": "REMOVED branch returns CHANGED",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_react_toggle_and_switch",
+        "test_react_on_comment_notification",
+        "test_react_change_updates_created_at",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "react_added_returns_changed",
+      "description": "ADDED branch returns CHANGED",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_react_toggle_and_switch",
+        "test_react_on_comment_notification",
+        "test_react_change_updates_created_at",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "react_changed_stale_kind",
+      "description": "CHANGED branch does not update the stored reaction kind",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_react_toggle_and_switch",
+        "test_react_on_comment_notification",
+        "test_react_change_updates_created_at"
+      ]
+    },
+    {
+      "label": "react_same_kind_not_removed",
+      "description": "same-kind react does not remove the reaction (never REMOVED)",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_react_toggle_and_switch",
+        "test_react_on_comment_notification",
+        "test_react_change_updates_created_at",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "react_post_unavailable_removed",
+      "description": "react accepts reactions on posts the user cannot view",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_react_validation"
+      ]
+    },
+    {
+      "label": "feed_order_asc",
+      "description": "feed sorts ascending instead of created_at DESC, post_id DESC",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_cursor_pagination_and_tiebreak",
+        "test_feed_limit_exact_and_next_cursor",
+        "test_feed_after_unfollow_and_delete"
+      ]
+    },
+    {
+      "label": "feed_cursor_inclusive",
+      "description": "feed cursor includes the cursor item itself (>= skipped only when >)",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_cursor_pagination_and_tiebreak",
+        "test_feed_limit_exact_and_next_cursor"
+      ]
+    },
+    {
+      "label": "feed_cursor_ignored",
+      "description": "feed ignores the cursor and always returns the first page",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_cursor_pagination_and_tiebreak",
+        "test_feed_limit_exact_and_next_cursor"
+      ]
+    },
+    {
+      "label": "feed_limit_too_high",
+      "description": "feed accepts limit up to FEED_PAGE_MAX + 10",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_validation"
+      ]
+    },
+    {
+      "label": "int_bool_guard_removed",
+      "description": "_require_int accepts bool as integer",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_validation",
+        "test_mark_read_validation"
+      ]
+    },
+    {
+      "label": "finite_bool_guard_removed",
+      "description": "_require_finite accepts bool timestamps",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards"
+      ]
+    },
+    {
+      "label": "finite_nan_guard_removed",
+      "description": "_require_finite accepts NaN / Inf",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards",
+        "test_create_user_validation_order",
+        "test_mark_read_validation"
+      ]
+    },
+    {
+      "label": "cursor_nan_guard_removed",
+      "description": "cursor parser accepts nan / inf timestamps",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_validation"
+      ]
+    },
+    {
+      "label": "feed_next_cursor_when_exact",
+      "description": "feed emits next_cursor even when the page exactly fills the result",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_limit_exact_and_next_cursor"
+      ]
+    },
+    {
+      "label": "feed_can_view_filter_removed",
+      "description": "feed stops filtering posts through can_view (private posts leak)",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_feed_cursor_pagination_and_tiebreak",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "notifications_order_desc",
+      "description": "notifications are returned in id DESC order",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_create_post_new_post_fanout",
+        "test_comment_notifications_and_self",
+        "test_react_toggle_and_switch",
+        "test_notifications_isolation_and_mark_read"
+      ]
+    },
+    {
+      "label": "notifications_unread_filter_ignored",
+      "description": "unread_only is ignored and read notifications are returned",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_notifications_isolation_and_mark_read"
+      ]
+    },
+    {
+      "label": "notifications_flag_coerced",
+      "description": "unread_only accepts non-bool truthy values",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_notifications_unread_only_type"
+      ]
+    },
+    {
+      "label": "mark_read_all_ignores_read",
+      "description": "mark_read(all) re-marks already-read notifications",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_notifications_isolation_and_mark_read"
+      ]
+    },
+    {
+      "label": "mark_read_single_ignores_owner",
+      "description": "mark_read(id) can mark another user's notification",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_notifications_isolation_and_mark_read",
+        "test_mark_read_validation"
+      ]
+    },
+    {
+      "label": "profile_counts_deleted_posts",
+      "description": "profile_stats counts soft-deleted posts",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_profile_stats",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "profile_counts_deleted_comments",
+      "description": "profile_stats counts soft-deleted comments",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_profile_stats",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "delete_comments_not_soft_deleted",
+      "description": "delete_post counts comments but leaves their deleted_at NULL",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_can_view_matrix",
+        "test_edit_post_forbidden_deleted_unknown",
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_delete_post_forbidden_and_unknown",
+        "test_delete_post_rollback",
+        "test_comment_duplicate_and_visibility",
+        "test_react_validation",
+        "test_feed_after_unfollow_and_delete",
+        "test_profile_stats",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "delete_post_reactions_removed",
+      "description": "delete_post does not delete reactions on the post itself",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_delete_post_rollback"
+      ]
+    },
+    {
+      "label": "delete_comment_reactions_removed",
+      "description": "delete_post does not delete reactions on the post's comments",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_end_to_end_cross_module"
+      ]
+    },
+    {
+      "label": "delete_second_call_wrong",
+      "description": "second delete_post call reports post_deleted=1",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent"
+      ]
+    },
+    {
+      "label": "delete_forbidden_removed",
+      "description": "delete_post no longer enforces author-only deletion",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_cascade_counts_and_idempotent",
+        "test_delete_post_forbidden_and_unknown"
+      ]
+    },
+    {
+      "label": "savepoint_rollback_removed",
+      "description": "_rollback_savepoint releases without rolling back",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_delete_post_rollback",
+        "test_comment_rollback_on_notify_failure"
+      ]
+    },
+    {
+      "label": "init_db_not_idempotent",
+      "description": "init_db uses CREATE TABLE without IF NOT EXISTS",
+      "module": "app/social_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_and_schema"
+      ]
+    }
+  ]
+}

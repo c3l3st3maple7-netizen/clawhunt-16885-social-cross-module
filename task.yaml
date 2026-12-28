@@ -1,0 +1,26 @@
+id: 16885
+name: "社交内容平台跨模块功能演进：帖子编辑修订、可见性分级、关注关系、评论树深度、互动切换、通知扇出与游标信息流"
+version: "1.0"
+format: harbor
+difficulty: expert
+task_type: "跨模块功能演进"
+domain: "社交内容"
+horizon: ultra-long-horizon
+estimated_hours: 18
+timeout_hours: 72
+language: zh-CN
+runtime:
+  python: "3.12"
+  database: sqlite
+  network: none
+  packages: [pytest, ruff, mypy, PyYAML]
+instruction: instruction.md
+milestones: milestones.json
+solution: solution/solve.sh
+tests: tests/test_outputs.py
+entrypoint: scripts/run.sh
+grading:
+  reference_must_pass: true
+  empty_must_fail: true
+  min_kill_rate: 1.0
+tags: [harbor, cross-module-evolution, social-content, ultra-long-horizon, verification]
